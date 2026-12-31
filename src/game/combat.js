@@ -162,8 +162,8 @@ export const Combat = {
     const H = this.hero; if (H.dead || this.busy) return 'miss'; if (o.src?.boss && (o.src.dead || o.src.gone)) return 'miss'; /* хозяин пал: его последние удары уже не ранят */ if (H.soul) { if (o.dot || H.ghost > 0) return 'miss'; this.soulTouch(o.src?.x !== undefined ? o.src : null); return 'hit'; } if (o.src || !o.dot) this.foughtT = this.t; /* и мимо, и в щит — всё равно бой */ if (!o.dot && H.ghost > 0) { if (!H.dodged || this.t - H.dodged > .6) { H.dodged = this.t; this.text(H.x, 2.1, H.z, _t('мимо'), { c: '#b9d8ff', s: 14 }); } return 'miss'; }
     if (!o.dot && o.parry !== false && H.parryT > 0) return H.parried(o, dmg); if (!o.dot && rnd.chance(H.s.dodge)) { this.text(H.x, 2.1, H.z, _t('увернулся'), { c: '#b9d8ff', s: 14 }); return 'dodge'; }
     const phys = !o.type || o.type === 'phys'; let d = dmg * (o.dot ? 1 : rnd.range(.92, 1.08)) * (phys ? 1 - H.s.red : (1 - H.s.res) * (1 - H.s.red * .5)) * H.guardK(o) * (o.src?.st?.blind > 0 ? .75 : 1);
-    if (H.shield > 0) { const a = Math.min(H.shield, d); H.shield -= a; d -= a; if (!o.dot) this.fx.burst(6, H.x, 1.1, H.z, { r: .5, v0: .5, v1: 1.8, life: .4, c: TINT.holy, s: .05, s1: .01, tile: 6 }); }
-    H.hp -= d; this.stat('taken', d); H.hurtT = this.t; if (!o.dot) H.onHurt(d, o);
+    let a = 0; if (H.shield > 0) { a = Math.min(H.shield, d); H.shield -= a; d -= a; H.shHit = 1; if (H.shield <= 0 && H.b.idol > 0) H.unshelter(); if (!o.dot) this.fx.burst(6, H.x, 1.1, H.z, { r: .5, v0: .5, v1: 1.8, life: .4, c: TINT.holy, s: .05, s1: .01, tile: 6 }); }
+    H.hp -= d; this.stat('taken', d); H.hurtT = this.t; if (!o.dot) a && d <= .01 ? H.onWard(a) : H.onHurt(d, o);
     if (o.src && !o.src.dead && !o.src.gone && !o.dot && o.src.st) { let t = H.s.thorn; if (H.s.P.thornmail) t += dmg * 2.5; if (t > 0) this.hitFoe(o.src, { dmg: t, src: 'thorn', type: 'phys', quiet: true }); }
     if (!o.dot && o.src?.has?.('vamp')) o.src.drink(o.src.max * .06); if (H.hp <= 0) H.fall(o); return 'hit';
   },

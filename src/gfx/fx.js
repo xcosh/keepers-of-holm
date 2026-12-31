@@ -209,6 +209,8 @@ export class FX {
     if (this.motes) { const u = this.moteU.uBox.value; u.x = cx; u.z = cz; }
   }
 
+  /** Золотой пузырь: у каждого один, даже если длинный кадр сосчитан в несколько шагов. */
+  shell(who, q) { const i = this.shells.findIndex(s => s.who === who); q.who = who; if (i < 0) this.shells.push(q); else this.shells[i] = q; }
   _ribbons(dt, cam) {
     const P = this.rp, C = this.rc, Uv = this.ru; let v = 0; const put = (x, y, z, c, a, u, w, k) => { P[v * 3] = x; P[v * 3 + 1] = y; P[v * 3 + 2] = z; C[v * 4] = c[0]; C[v * 4 + 1] = c[1]; C[v * 4 + 2] = c[2]; C[v * 4 + 3] = a; Uv[v * 3] = u; Uv[v * 3 + 1] = w; Uv[v * 3 + 2] = k; v++; };
     // след клинка: сглаживаем точки сплайном, чтобы быстрый взмах был дугой

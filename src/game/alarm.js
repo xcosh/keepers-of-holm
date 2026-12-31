@@ -4,7 +4,7 @@
 // И выход для того, кто застрял: «Освободиться» в меню.
 import { rnd } from '../core/util.js';
 import { GATE } from '../world/town.js';
-import { foeSoon } from './foe.js';
+import { foeSoon, foeQueued } from './foe.js';
 import { GROWL } from './horde.js';
 import { _t } from '../lang.js';
 
@@ -50,15 +50,17 @@ export const Alarm = {
   /** Каждый кадр в городе: шкала полна — бьёт колокол, потом отсчёт. Пока открыто окно, отсчёт стоит. */
   updAlarm(dt) {
     const A = this.alarm, ui = this.ui; if (this.mode !== 'town' || !this.raidDue()) { if (A) { this.alarm = null; this.gateTxt(); this.town.level.gateL.on = 1; } return; }
-    if (this.sealing || this.busy || ui?.covering || this.hero.dead) return; if (!A) { this.alarm = { t: MUSTER, wait: .7, rung: false }; this.raidForms(); this.gateTxt(); return; }
+    if (this.sealing || this.busy || ui?.covering || this.hero.dead) return; if (!A) { this.alarm = { t: MUSTER, wait: .7, rung: false }; this.raidForms(); this.gateTxt(); if (document.hasFocus?.() === false) this.onBlur(); return; }
     this.town.level.gateL.on = 1 + 1.1 * (1 - A.t / MUSTER); if (ui?.modal) return; if (!A.rung) { if ((A.wait -= dt) <= 0) { A.rung = true; this.toll(); } return; }
     const a = Math.ceil(A.t / 7.5), b = Math.ceil((A.t -= dt) / 7.5); if (A.t <= 0) return this.muster(); if (A.t <= GROWL && !A.heard) { A.heard = true; this.audio.play('horde'); } /* когти и шаги слышны ещё до срока, рык — ровно в срок, а мёртвые выходят через три секунды после него */ if (a !== b) { this.shake(.10 + .05 * (4 - b)); this.audio.play('gate', { x: GATE.x, z: GATE.z, v: .5 }); this.flash(GATE.x + 1, GATE.z + 1, [.3, .9, 1.3], 9, 1.6, .9); }
   },
   toll() {
-    for (let i = 0; i < 3; i++) this.after(i * 1.7, () => this.audio.play('bell')); this.shake(.25); this.ui?.banner(_t('Натиск идёт'), _t('Мёртвые будут на площади через полминуты')); const F = this.town.folk.filter(f => f.body); rnd.shuffle?.(F); F.slice(0, 3).forEach((f, i) => this.after(1 + i * 1.3, () => this.alarm && this.ui?.bubble?.(f, rnd.pick((this.hero.d.dark && BLIND[f.id]) || CRY[f.id]))));
+    for (let i = 0; i < 3; i++) this.after(i * 1.7, () => this.audio.play('bell')); this.shake(.25); this.ui?.banner(_t('Натиск начинается'), _t('Мёртвые будут на площади через полминуты')); const F = this.town.folk.filter(f => f.body); rnd.shuffle?.(F); F.slice(0, 3).forEach((f, i) => this.after(1 + i * 1.3, () => this.alarm && this.ui?.bubble?.(f, rnd.pick((this.hero.d.dark && BLIND[f.id]) || CRY[f.id]))));
   },
   /** Встретить мёртвых: по отсчёту или раньше, прямо у врат. */
-  muster() { if (this.sealing) return; const A = this.alarm, left = A?.heard ? GROWL - this.audio.ago('horde') : -1, rest = left > -.3 ? Math.max(0, left) : -1; /* сколько осталось до рыка, если запись ещё звучит: под окном отсчёт стоит, а запись идёт. Рык уже был — прозвучит снова */ this.alarm = null; this.gateTxt(); this.town.level.gateL.on = 1; this.ui?.closeAll(true); this.startRaid(rest); },
+  muster() { if (this.sealing) return; const A = this.alarm, left = A?.heard ? GROWL - this.audio.ago('horde') : -1, rest = left > -1 ? Math.max(0, left) : -1; /* сколько осталось до рыка, если запись ещё звучит: под окном отсчёт стоит, а запись идёт. Рык отзвучал — прозвучит снова */ this.alarm = null; this.gateTxt(); this.town.level.gateL.on = 1; this.ui?.closeAll(true); this.startRaid(rest); },
   /** Тела натиска лепятся понемногу, пока идёт отсчёт: кадры не проседают. */
   raidForms() { for (const f of this.raidSteps(foeSoon)) f(); },
+  /** Облик мёртвого, чьё тело готово. -1 — оба ещё лепятся (отсчёта не стали ждать): пусть выйдет чуть позже, иначе сетка доделывалась бы рывком и кадр замирал. */
+  raidForm(kind, R) { const a = [0, 1].filter(v => !foeQueued(kind, v, R.look)); return a.length ? rnd.pick(a) : -1; },
 };

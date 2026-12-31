@@ -35,7 +35,7 @@ export class Hero {
   constructor(G, d) {
     this.nav = new Walker(.32); // ходьба: прямая, обход вещей, путь
     this.G = G; this.d = d; rename(d); this.tl = tallyOf(d); for (const k of ['name', 'level', 'xp', 'gold', 'points', 'sp', 'attr', 'stars', 'vars', 'bar', 'gear', 'bag', 'stash', 'dry']) this[k] = d[k]; if (this.bar.length < CELLS) { while (this.bar.length < CELLS) this.bar.push(null); for (const k in this.stars) if (this.stars[k] && STARS[k]?.k === 'a' && !this.bar.includes(k) && this.bar.includes(null)) this.bar[this.bar.indexOf(null)] = k; } /* в прежних сборках ячеек было пять: кому не хватило места, лягут в новые */ this.x = this.z = this.y = this.vx = this.vz = this.kx = this.kz = this.mx = this.mz = 0; this.yaw = .8; this.r = .36; this.t = 0;
-    this.dead = false; this.act = null; this.ghost = 0; this.parryT = 0; this.shield = 0; this.shieldT = 0; this.stunT = 0; this.cd = {}; this.b = {}; this.combo = 0; this.comboT = 0; this.rage = 0; this.rageT = 0; this.healQ = 0; this.hits = 0; this.bloodN = 0; this.still = 0; this.wrathOn = false; this.litN = 0; this.counterT = 0; this.phx = 0; this.hurtT = -9; this.echoT = 0; this.stormT = 0; this.chainT = 0; this.flaskK = 0; this.buf = null; this.goal = null; this.nav.reset(); this.follow = false; this.mode = 'mouse'; this.waterT = 0; this.seq = 0; this.near = null; this.soul = null;
+    this.dead = false; this.act = null; this.ghost = 0; this.parryT = 0; this.shield = this.shieldT = this.aegT = 0; this.stunT = 0; this.cd = {}; this.b = {}; this.combo = 0; this.comboT = 0; this.rage = 0; this.rageT = 0; this.healQ = 0; this.hits = 0; this.bloodN = 0; this.still = 0; this.wrathOn = false; this.litN = 0; this.counterT = 0; this.phx = 0; this.hurtT = -9; this.echoT = 0; this.stormT = 0; this.chainT = 0; this.flaskK = 0; this.buf = null; this.goal = null; this.nav.reset(); this.follow = false; this.mode = 'mouse'; this.waterT = 0; this.seq = 0; this.near = null; this.soul = null;
     for (const it of [...Object.values(this.gear), ...this.bag, ...this.stash]) if (it && LEGEND[it.power]?.base !== undefined) it.base = LEGEND[it.power].base; // у именных мечей теперь свой род клинка
     delete d.due; d.free ??= d.diff === 'norm' ? 1 : 0; if (!d.fit) { d.fit = 1; for (const it of [...Object.values(this.gear), ...this.bag, ...this.stash, ...(d.stolen || []), ...(d.owed || [])]) if (it && it.L > this.level) it.L = this.level; } // прежние находки выше уровня героя остаются при нём: теперь они его уровня
     if (d.run?.oath) { d.oath = OATH.t; delete d.run.oath; } /* в прежних сборках дар держался весь поход */ if (d.oath > 0) { this.b.oath = d.oath; this.bm = { oath: OATH.t }; } this.recalc(true); this.hp = this.s.maxHp; this.flask = this.flaskMax; this.dash = this.dashMax; this.dashT = 0;
@@ -73,7 +73,7 @@ export class Hero {
   wake() { const c = this.calm, r = this.body.rig; this.calm = null; if (c.c && this.act) r.play(c.c, c.d, { from: c.t / c.d, loop: c.l, blend: .15 }); else if (r.clip) r.stop(.2); }
   pose(dt) { if (this.calm) this.wake(); const s = this._s || (this._s = {}); s.x = this.x; s.y = this.y + (this.gy || 0); s.z = this.z; s.yaw = this.yaw + (this.act?.spin ? TAU * smooth(this.act.spin[0], this.act.spin[1], this.act.k) : 0); s.vx = this.vx; s.vz = this.vz; s.busy = !!this.act && !this.act.walk; this.body.update(dt, s); if (this.cape) { this.cape.c.floor = this.G.grid?.wet(this.x, this.z) ? WY + .012 : .03; this.cape.update(dt, this.body, { x: this.vx, z: this.vz }); } }
   onStep(x, z, run, s) {
-    const G = this.G; if (G.grid.wet(x, z)) { this.wetF = 12; G.level?.life?.splash(x, z, .30 + run * .4); G.audio.play('wade', { v: .5 + run * .3 }); return; } G.audio.play('step', { v: .30 + run * .30, snow: G.snow, rev: G.snow ? .04 : .22 }); const a = this.yaw + (s === 'L' ? .10 : -.10); G.print(x, z, a, 1, this.wetF > 0 ? 1 - this.wetF-- / 13 : null);
+    const G = this.G; if (G.grid.wet(x, z)) { this.wetF = 12; G.level?.life?.splash(x, z, .30 + run * .4); G.audio.play('wade', { v: .5 + run * .3 }); return; } G.audio.play('step', { v: (.30 + run * .30) * (G.mode === 'dungeon' ? 1 : .68), snow: G.snow, rev: G.snow ? .04 : .22 }); const a = this.yaw + (s === 'L' ? .10 : -.10); G.print(x, z, a, 1, this.wetF > 0 ? 1 - this.wetF-- / 13 : null);
     if (run > .5) { G.fx.burst(G.snow ? 4 : 3, x, .05, z, { dir: [-Math.sin(this.yaw), .9, -Math.cos(this.yaw)], cone: .7, v0: .3, v1: 1.1, life: .65, c: G.snow ? [.80, .86, .98] : [.42, .38, .33], tile: 1, s: .07, s1: .30, add: 0, lit: 1, a: .34, drag: 3 }); if (G.snow) G.fx.burst(3, x, .05, z, { dir: [-Math.sin(this.yaw), 1.4, -Math.cos(this.yaw)], cone: .6, v0: .8, v1: 1.9, life: .5, c: [.85, .90, 1], tile: 9, s: .022, g: -8, add: 0, lit: 1 }); }
   }
   /** Поворот пружиной: без рывка в начале и в конце. T — примерное время. */
@@ -81,8 +81,8 @@ export class Hero {
 
   // ---------- шаг ----------
   update(dt) {
-    const G = this.G, s = this.s; this.t += dt; if (!G.ui?.shade) { this.d.time += dt; this.tl.t += dt; for (const k in this.b) if (this.b[k] > 0) { this.b[k] -= dt; if (this.b[k] <= 0) this.offBuff(k); } } /* под окном меню стоят и часы, и временные силы, даже в Хольме */ this.cool(dt * (this.b.cry > 0 && this.cryV === 2 ? 1.4 : 1) * (this.wet ? G.pool?.cdr || 1 : 1)); if (this.soup && !(this.b.soup > 0)) { this.soup = null; this.recalc(); }
-    this.ghost = Math.max(0, this.ghost - dt); this.parryT = Math.max(0, this.parryT - dt); this.phx = Math.max(0, this.phx - dt); this.counterT = Math.max(0, this.counterT - dt); this.stormT -= dt; this.chainT -= dt; if (this.shieldT > 0 && (this.shieldT -= dt) <= 0) this.shield = 0; if (this.bloodN && (this.bloodT -= dt) <= 0) this.bloodN = 0; if (this.comboT > 0 && !this.act && (this.comboT -= dt) <= 0) this.combo = 0;
+    const G = this.G, s = this.s; this.t += dt; if (!G.ui?.shade) { this.d.time += dt; this.tl.t += dt; for (const k in this.b) if (this.b[k] > 0) { this.b[k] -= dt; if (this.b[k] <= 0) this.offBuff(k); } this.aegT = Math.max(0, this.aegT - dt); if (this.shieldT > 0 && (this.shieldT -= dt) <= 0) this.endShield(); } /* под окном меню стоят и часы, и временные силы, даже в Хольме */ this.cool(dt * (this.b.cry > 0 && this.cryV === 2 ? 1.4 : 1) * (this.wet ? G.pool?.cdr || 1 : 1)); if (this.soup && !(this.b.soup > 0)) { this.soup = null; this.recalc(); }
+    this.ghost = Math.max(0, this.ghost - dt); this.parryT = Math.max(0, this.parryT - dt); this.phx = Math.max(0, this.phx - dt); this.counterT = Math.max(0, this.counterT - dt); this.stormT -= dt; this.chainT -= dt; if (this.bloodN && (this.bloodT -= dt) <= 0) this.bloodN = 0; if (this.comboT > 0 && !this.act && (this.comboT -= dt) <= 0) this.combo = 0;
     if (this.dash < this.dashMax && (this.dashT += dt) >= DASH_CD) { this.dashT = 0; this.dash++; }
     if (this.dead) { this.hp = 0; /* враг, истёкший кровью после его гибели, мертвеца не лечит */ this.vx = this.vz = 0; if (this.down) { this.down.step(dt, this); this.gy = this.down.h; } this.pose(dt); return; } if (this.soul) return G.soulStep(dt);
     const calm = G.t - this.hurtT > 5 && G.t - this.rageT > 5; this.hp = Math.min(s.maxHp, this.hp + s.regen * dt * (calm ? 2.5 : 1)); if (this.healQ > 0) { const h = Math.min(this.healQ, Math.max(this.healQ, s.maxHp * .1) * dt / .55); this.healQ -= h; this.hp = Math.min(s.maxHp, this.hp + h); }
@@ -92,7 +92,7 @@ export class Hero {
     if (!this.act || this.act.walk) { const wet = (this.wet && !this.y ? G.waterSlow : 1) * (this.b.soak > 0 ? .74 : 1), sp = s.ms * (this.b.wind > 0 ? 1.25 : 1) * wet, a = wx || wz ? 11 : 13; this.vx = damp(this.vx, wx * sp, a, dt); this.vz = damp(this.vz, wz * sp, a, dt); if ((wx || wz) && !this.act) this.face(Math.atan2(wx, wz), .095, dt); }
     else if (this.stunT > 0) { this.vx = damp(this.vx, 0, 14, dt); this.vz = damp(this.vz, 0, 14, dt); }
     this.kx = damp(this.kx, 0, 8, dt); this.kz = damp(this.kz, 0, 8, dt); G.grid.move(this, (this.vx + this.kx) * dt, (this.vz + this.kz) * dt, .32, this.y > .3); G.shove(this, dt, this.act && !this.act.walk ? 0 : .28); this.mx = this.vx; this.mz = this.vz;
-    if (this.yvT !== this.t) this.yv = 0; this.pose(dt); this.trail(dt); this.glowLight(dt); this.aura(dt); this.flame(dt); this.fester(dt);
+    if (this.yvT !== this.t) this.yv = 0; this.pose(dt); this.trail(dt); this.glowLight(dt); this.bubble(dt); this.aura(dt); this.flame(dt); this.fester(dt);
   }
   /** Вода: идём по дну, у каждого пруда своё действие. */
   water(dt) {
@@ -124,6 +124,7 @@ export class Hero {
     if (I.lDown) { I.lDown = false; this.downT = G.t; if (!W && !I.key('wasd')) this.mode = 'mouse'; this.goal = C.foe ? { foe: C.foe } : C.loot ? { loot: C.loot } : C.inter ? { inter: C.inter } : C.brk ? { brk: C.brk } : null; this.follow = !this.goal; this.once = false; }
     if (I.lUp) { I.lUp = false; if (this.goal?.foe || this.goal?.brk) this.once = true; if (this.follow) { this.follow = false; if (this.mode === 'mouse' && hyp(C.x - this.x, C.z - this.z) > .5) this.goal = this.nav.spot(G.grid, this, C.x, C.z, G.t, G.t - this.downT > .3); } }
     if (I.l && (I.shift || this.mode === 'wasd') && !this.goal?.loot && !this.goal?.inter) { if (this.swing(this.assist(Math.atan2(C.x - this.x, C.z - this.z)), I.shift) && this.buf?.a === 'hit') this.buf = null; return; }
+    if (I.l && !this.goal && !this.act && C.foe && this.mode === 'mouse') this.follow = true; /* кнопку нажали на вещи и не отпустили */
     if (I.l && this.follow && this.mode === 'mouse') { if (C.foe) { this.goal = { foe: C.foe }; this.follow = false; } else this.head(this.nav.hold(G.grid, this, C.x, C.z, G.t)); }
     const g = this.goal; if (!g || W) return;
     if (g.foe) { const f = g.foe; if (f.dead || f.gone || f.state === 'tomb') { this.goal = null; if (I.l) { const n = this.next(f); if (n) this.goal = { foe: n }; else this.follow = true; } return; } const d = hyp(f.x - this.x, f.z - this.z); if (d < this.reach() * .86 + f.r && G.grid.los(this, f)) { if (this.swing(f) && this.once) this.goal = null; } else if (!this.act) this.walk(f.x, f.z, G.grid.los(this, f) ? this.reach() * .86 + f.r - .05 : .6); return; }
@@ -160,7 +161,7 @@ export class Hero {
   cdLeft(id) { const c = this.cd[id] || 0; return c > 0 && id === 'cry' ? c + Math.max(0, this.b.cry || 0) : c; }
   cdFull(id) { return (this.cdMax?.[id] || 1) + (id === 'cry' ? this.bm?.cry || 0 : 0); }
   /** Дары, которые будит навык: щит и озарённые удары. Вихрю нужно раскрутиться, касание клавиши их не даёт. */
-  afterSkill() { if (this.rank('daybreak')) this.litN = 2; if (this.rank('aegis')) { this.shield = Math.max(this.shield, this.s.maxHp * .04); this.shieldT = 5; } }
+  afterSkill() { if (this.rank('daybreak')) this.litN = 2; if (this.rank('aegis')) { this.shield = Math.max(this.shield, this.s.maxHp * .04); this.aegT = 5; if (!(this.b.idol > 0)) this.shieldT = 5; /* щит хранителя держится свой срок */ } }
   /** Перезарядка навыка с учётом вещей и звёзд: для боя и для подсказок. */
   cdOf(id) { return SKILLS[id].cd * this.s.cdr * (id === 'lunge' && this.s.P.spurs ? .5 : 1); }
   over() { return Math.max(1, this.as() / SWIFT); }
@@ -243,6 +244,8 @@ export class Hero {
     if (G.set.numbers) G.text(this.x, 2.1, this.z, `−${Math.max(1, Math.round(d))}`, { c: '#ff7a66', s: big ? 22 : 16 }); if (this.solid()) return; const kb = o.kb || 0; this.kx += dir[0] * kb; this.kz += dir[1] * kb;
     if ((o.heavy || big) && !(this.act && this.act.lock)) { this.endAct(true); this.buf = null; if (this.stunT > .4 || (o.stun && this.daze(o))) return; this.stunT = o.heavy ? .38 : .22; this.body.rig.play(CL.hurt, .42, { blend: .06 }); }
   }
+  /** Удар целиком ушёл в щит: ни раны, ни заминки; видно, сколько он принял. */
+  onWard(a) { const G = this.G; this.body.hit([1.5, 1.2, .5], .35); G.audio.play('block', { v: .5, p: .8 }); if (G.set.numbers) G.text(this.x + rnd.range(-.25, .25), 2.1, this.z, String(Math.max(1, Math.round(a))), { c: '#ffe2a0', s: 15 }); }
   /** Оглушён: стоит и шатается. Щит света спасает, а подряд не оглушить, чтобы герой успел опомниться. */
   daze(o) {
     const G = this.G; if (this.shield > 0 || this.hp <= 0 || G.t - (this.dazeAt ?? -99) < DAZE.gap) return false; this.dazeAt = G.t; this.stunT = o.stun; this.body.rig.play(CL.stun, 1.1, { loop: true, blend: .12 }); G.text(this.x, 2.35, this.z, _t('оглушён'), { c: '#ffd98a', s: 18 }); return true;
@@ -262,7 +265,7 @@ export class Hero {
     const R = G.raid, back = !!R && !R.done && !R.lost && R.fire > 0; /* костёр ещё вернёт */ this.hp = 0; this.dead = true; this.endAct(true); this.goal = null; if (!back) { this.d.deaths++; this.tl.deaths++; this.d.warm = 0; if (R) G.raidLost(o?.src); } this.down = new Fall(G, this, o); this.sw = null; this.wk = null; if (back) G.soulOut(); else G.onDeath?.(o);
   }
   /** Встать на ноги. Из костра (o.hp) герой поднимается раненым и с тем, что осталось во фляге. */
-  revive(o = {}) { this.dead = false; this.down?.sw?.geo.dispose(); /* меч, который так и не выпал */ this.down = null; this.soul = null; this.buf = null; this.calm = null; this.recalc(true); this.hp = this.s.maxHp * (o.hp || 1); this.rage = o.rage || 0; this.flask = o.hp ? Math.max(this.flask, 2) : this.flaskMax; this.dash = this.dashMax; this.healQ = 0; this.shield = 0; this.b = this.b.oath > 0 ? { oath: this.b.oath } : {}; this.stunT = 0; this.act = null; this.cd = {}; const old = this.body; old.dispose(); old.rig.rag = null; if (this.cape) { this.G.gfx.scene.remove(this.cape.mesh); this.cape.mesh.geometry.dispose(); } this.wk = null; this.sw = null; this.rib = null; this.build(); }
+  revive(o = {}) { this.dead = false; this.down?.sw?.geo.dispose(); /* меч, который так и не выпал */ this.down = null; this.soul = null; this.buf = null; this.calm = null; this.recalc(true); this.hp = this.s.maxHp * (o.hp || 1); this.rage = o.rage || 0; this.flask = o.hp ? Math.max(this.flask, 2) : this.flaskMax; this.dash = this.dashMax; this.healQ = 0; this.shield = this.shieldT = this.aegT = this.shK = this.shHit = 0; this.b = this.b.oath > 0 ? { oath: this.b.oath } : {}; this.stunT = 0; this.act = null; this.cd = {}; const old = this.body; old.dispose(); old.rig.rag = null; if (this.cape) { this.G.gfx.scene.remove(this.cape.mesh); this.cape.mesh.geometry.dispose(); } this.wk = null; this.sw = null; this.rib = null; this.build(); }
   heal(v, src) { if (this.dead || this.soul) return; v = Math.min(v, this.s.maxHp - this.hp); if (v < 1) return; this.hp += v; const G = this.G; G.fx.burst(src === 'orb' ? 8 : 14, this.x, .7, this.z, { r: .4, v0: .2, v1: .8, up: 1.2, life: .9, c: [1.3, .35, .3], s: .06, s1: .01, tile: 0, drag: 1 }); if (G.set.numbers) G.text(this.x, 2.1, this.z, `+${Math.round(v)}`, { c: '#8fe07a', s: 17 }); }
 
   // ---------- рывок, фляга ----------
@@ -287,6 +290,14 @@ export class Hero {
     if (this.goal && !this.goal.foe) this.goal = null; if (G.mode === 'dungeon') this.tl.use[id] = (this.tl.use[id] || 0) + 1; CAST[id](this, G, { yaw, tx, tz, foe: f, v: this.vr(id), i }); if (id !== 'whirl') this.afterSkill(); this.rageT = G.t; G.ui?.touch('skill', i); return true;
   }
   nope(t) { if (this.G.t - (this.npT || -9) < .8) return; this.npT = this.G.t; this.G.audio.play('deny'); this.G.text(this.x, 2.1, this.z, t, { c: '#c9b8a4', s: 15 }); }
+  /** Щит от статуи хранителя: принимает удары на себя, пока не лопнет или не выйдет время. */
+  shelter(k, t) { this.shield = Math.max(this.shield, this.s.maxHp * k); this.shieldT = t; this.shHit = 1; this.buff('idol', t); }
+  /** Срок щита вышел. Если навык только что дал щит звезды, тот остаётся до своего срока. */
+  endShield() { this.shield = this.aegT > 0 ? Math.min(this.shield, this.s.maxHp * .04) : 0; this.shieldT = this.shield ? this.aegT : 0; }
+  /** Щит лопнул. */
+  unshelter() { const G = this.G; this.b.idol = this.shieldT = 0; this.offBuff('idol'); G.audio.play('smash', { v: .7 }); G.fx.burst(18, this.x, 1.1, this.z, { r: .5, v0: 1, v1: 3.5, life: .5, c: [1.4, 1.1, .5], s: .06, s1: .01, tile: 6 }); G.text(this.x, 2.35, this.z, _t('щит разбит'), { c: '#ffe2a0', s: 16 }); }
+  /** Золотой пузырь вокруг героя, как у вожаков со щитом. */
+  bubble(dt) { const on = this.b.idol > 0 && this.shield > 0 && !this.dead ? 1 : 0; this.shK = damp(this.shK || 0, on, on ? 7 : 14, dt); this.shHit = Math.max(0, (this.shHit || 0) - dt * 3.5); if (this.shK > .02) this.G.fx.shell(this, { x: this.x, y: this.y + 1.0, z: this.z, w: .74 * (1 + .05 * this.shHit), h: 1.08 * (1 + .03 * this.shHit), a: this.shK * .55, k: this.shHit, seed: 4.2 }); }
   buff(k, t, all = t) { this.b[k] = t; this.bm = this.bm || {}; this.bm[k] = all; this.G.ui?.touch('buffs'); }
   offBuff(k) { if (k === 'venom') return this.purge(); if (k === 'oath') { this.b.oath = 0; this.recalc(); } this.G.ui?.touch('buffs'); }
   /** Отрава колосса: точит жизнь, пока не выйдет. Щит её не пропускает, глоток из фляги смывает сразу. */

@@ -37,7 +37,7 @@ def licenses():
             'Smooth minimum, distance functions, distance to Voronoi borders, https://iquilezles.org/articles/\nCopyright (c) Inigo Quilez\n\n'
             'Catmull-Rom texture filtering, https://gist.github.com/TheRealMJP/c83b8c0f46b63f3a88a5986f4fa982b1\nCopyright (c) 2019 MJP')
     ruslan = (ROOT / 'src/fonts/OFL-ruslan-display.txt').read_text('utf8').split('\n', 1)[0].strip()
-    sounds = ('Recordings mixed into the first seconds of an onslaught, all dedicated to the public domain (CC0 1.0):\n'
+    sounds = ('Recordings mixed into the sounds that open an onslaught and the voices of the dead in it, all dedicated to the public domain (CC0 1.0):\n'
               '"scratch_short_dry" by perspektywa_tn, https://freesound.org/people/perspektywa_tn/sounds/844109/\n'
               '"Marching in #2", "Zombie #6", "Grunts" by Joseph SARDIN, https://bigsoundbank.com')
     text = f"Third-party notices. Each license below applies only to the part named above it.\n\n{sounds}\n\n\nthree.js\n\n{three}\n\n\n{ours}\n\nThe MIT License\n\n{mit}\n\n\nAlegreya, Alegreya SC\n{owner(ale)}\n\nRuslan Display\n{ruslan}\n\n{ofl}\n"

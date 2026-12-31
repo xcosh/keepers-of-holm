@@ -28,6 +28,7 @@ import { Hearth } from './hearth.js';
 import { Salute } from './salute.js';
 import { Watch } from './watch.js';
 import { Mentor } from './mentor.js';
+import { Idol } from './idol.js';
 import { DIFF } from './data.js';
 import { isOwnKey, load, putHero, store, taken } from './save.js';
 import { TAU, clamp, damp, dampAng, lerp, rnd, hyp, noise2 } from '../core/util.js';
@@ -65,7 +66,7 @@ export class Game {
   }
   get paused() { return !!this.parted || !!this.ui?.modal && this.mode !== 'title' && (this.mode !== 'town' || this.strayN > 0); }
   frame(real) {
-    this.vt += real; this.input.turn(real); let k = this.paused ? 0 : 1; if (k && this.stopT > 0) { k = 1 - .86 * this.stopT / (this.stop0 || .05); this.stopT -= real; } /* удар вязнет и плавно отпускает */ if (k && this.slowT > 0) { this.slowT -= real; k *= this.slowK; } const dt = real * k; if (dt > 0) { this.aim(); this.bot?.think?.(dt); const n = Math.max(1, Math.ceil(dt / .034)); for (let i = 0; i < n; i++) this.step(dt / n); } else if (this.paused && !this.parted) { this.hero?.rest(real); this.audio.fight = damp(this.audio.fight, 0, .8, real); } /* под окном барабаны боя стихают */ { const most = this.hero?.sewing ? (this.ui?.modal ? 11 : 6) : this.ui?.icons?.hot ? 7 : this.alarm ? 5 : 3, t0 = performance.now(); runJobs(this.ui?.modal ? most : clamp(14 - (this.js || 0) + (this.jobMs || 0), 1, most)); this.jobMs = performance.now() - t0; } /* в бою лепка берёт только то время, что осталось от кадра */ this.view(real, dt); this.ui?.update(real, dt); if (this.saveT > 0 && (this.saveT -= real) <= 0) this.saveNow();
+    this.vt += real; this.input.turn(real); let k = this.paused ? 0 : 1; if (k && this.stopT > 0) { k = 1 - .86 * this.stopT / (this.stop0 || .05); this.stopT -= real; } /* удар вязнет и плавно отпускает */ if (k && this.slowT > 0) { this.slowT -= real; k *= this.slowK; } const dt = real * k; if (dt > 0) { this.aim(); this.bot?.think?.(dt); const n = Math.max(1, Math.ceil(dt / .034)); for (let i = 0; i < n; i++) this.step(dt / n); } else if (this.paused && !this.parted) this.hero?.rest(real); this.audio.still = this.paused && (!!this.parted || document.hasFocus?.() === false || !!this.ui?.deadw || !!this.ui?.midw); { const most = this.hero?.sewing ? (this.ui?.modal ? 11 : 6) : this.ui?.icons?.hot ? 7 : this.alarm ? 5 : this.raid?.wave === 0 || this.raid?.late ? 7 : 3, t0 = performance.now(); runJobs(this.ui?.modal ? most : clamp(14 - (this.js || 0) + (this.jobMs || 0), 1, most)); this.jobMs = performance.now() - t0; } /* в бою лепка берёт только то время, что осталось от кадра */ this.view(real, dt); this.ui?.update(real, dt); if (this.saveT > 0 && (this.saveT -= real) <= 0) this.saveNow();
   }
   /** Лишний кадр под занавесом: видеокарта успевает собрать шейдеры. */
   warmFrame() { this.view(1 / 60, 1 / 60); }
@@ -79,7 +80,7 @@ export class Game {
   /** Недолгий предмет, вырастающий из пола. */
   prop(geo, mat, x, z, dur, delay = 0, s = 1) { const m = new THREE.Mesh(geo, mat); m.position.set(x, 0, z); m.rotation.y = rnd.range(0, TAU); m.visible = false; m.receiveShadow = true; this.gfx.scene.add(m); this.props.push({ m, t: -delay, dur, s }); }
   /** Кто рядом с героем, тот и живёт; дальние спят без тел. */
-  sweep() { const H = this.hero || this.eye, L = []; this.foes = this.foes.filter(f => !f.gone && !(f.dead && !f.body && (f.deadT || 0) > .4)); let hot = 0; for (const f of this.foes) { const d = f.dist = hyp(f.x - H.x, f.z - H.z); if (d < 34 || (f.state === 'fight' && d < 46) || f.boss) { L.push(f); if (f.state === 'fight' && !f.dead && !f.dummy && d < 15) hot++; } else { if (f.body) f.hide(); if (f.hp < f.max) f.mend(); if (f.post) this.backToPost(f, H); } } this.live = L; /* кто далеко, успевает зализать раны */ if (this.place) this.place.foes = this.foes; this.hot = hot; const a = this.audio; a.fight = damp(a.fight, hot ? 1 : 0, 1.2, .25); let k = 0; for (const l of this.level.lights) if (l.torch && l.now > .2) k = Math.max(k, 1 - hyp(l.x - H.x, l.z - H.z) / 7); a.fireK = k * .7; }
+  sweep() { const H = this.hero || this.eye, L = []; this.foes = this.foes.filter(f => !f.gone && !(f.dead && !f.body && (f.deadT || 0) > .4)); let hot = 0; for (const f of this.foes) { const d = f.dist = hyp(f.x - H.x, f.z - H.z); if (d < 34 || (f.state === 'fight' && d < 46) || f.boss) { L.push(f); if (f.state === 'fight' && !f.dead && !f.dummy && d < 15) hot++; } else { if (f.body) f.hide(); if (f.hp < f.max) f.mend(); if (f.post) this.backToPost(f, H); } } this.live = L; /* кто далеко, успевает зализать раны */ if (this.place) this.place.foes = this.foes; this.hot = hot; if (hot && document.hasFocus?.() === false) this.onBlur(); const a = this.audio; a.fight = damp(a.fight, hot ? 1 : 0, 1.2, .25); let k = 0; for (const l of this.level.lights) if (l.torch && l.now > .2) k = Math.max(k, 1 - hyp(l.x - H.x, l.z - H.z) / 7); a.fireK = k * .7; }
   stat(k, v) { const s = this.mode === 'dungeon' && this.run?.st; if (s) s[k] = (s[k] || 0) + v; }
 
   // ---------- прицел ----------
@@ -126,8 +127,8 @@ export class Game {
 
   // ---------- гибель ----------
   onDeath(o) { const P = this.place, b = this.boss; this.slowmo(.45, 1.1); this.audio.play('dead'); if (P?.kind !== 'town' && !this.calm(P)) this.tide(TIDE.death); /* натиск крепнет от гибели внизу; в Хольме и так есть что терять */ const r = this.run, lost = this.raid ? null : this.loseBag(), toll = this.raid ? this.raid.prey : this.rob(o?.src); this.farewell(toll, lost); if (r && P?.kind === 'boss' && b?.awake && !b.dead) r.fell = (r.fell || 0) + 1; if (r && P?.kind === 'floor' && !this.raid) r.falls[P.n] = (r.falls[P.n] || 0) + 1; this.input.clear(); const s = o?.src; this.ui?.death(s ? (s.name || s.d?.name) : null, false, lost, toll); this.saveSoon(); if (this.boss?.endDark) this.boss.endDark(false); }
-  /** Игрок ушёл в другое окно. Игра ждёт его, если рядом враги, идёт натиск или вот-вот начнётся, или в Хольм могут выползти мёртвые. */
-  onBlur() { const m = this.mode, risk = this.hot || m === 'raid' || (m === 'town' && (this.raidDue() || this.strayKind())); if (this.playing && !this.busy && m !== 'title' && !this.bot && risk && !this.ui?.modal) this.ui?.pause(); }
+  /** Игрок ушёл в другое окно. Игра ждёт его, если идёт отсчёт, натиск или рядом враги; если враг подошёл позже, её остановит sweep. */
+  onBlur() { if (this.playing && !this.busy && this.mode !== 'title' && !this.bot && (this.hot || this.alarm || this.raid) && !this.ui?.modal) this.ui?.pause(); }
 }
 /** Кого заслонили колонны и арки: им включаем силуэт. */
 Game.prototype.silh = function (yaw, title) {
@@ -138,4 +139,4 @@ Game.prototype.silh = function (yaw, title) {
 };
 const KEY = { p: [.8, 8.2, -.6], ang: .80, i: 1.5, c: [.80, .88, 1], near: 2, far: 16 };
 // Части игры складываются в один класс. Два одинаковых имени тихо затёрли бы друг друга, поэтому такая сборка не запустится.
-for (const part of [Aid, Combat, Snares, Hoard, Secrets, Loot, Places, Holm, Deep, Soul, Alarm, Warm, Strays, Toll, Hearth, Salute, Watch, Mentor]) for (const k in part) { if (Object.hasOwn(Game.prototype, k)) throw new Error('имя занято дважды: ' + k); Game.prototype[k] = part[k]; }
+for (const part of [Aid, Combat, Snares, Hoard, Secrets, Loot, Places, Holm, Deep, Soul, Alarm, Warm, Strays, Toll, Hearth, Salute, Watch, Mentor, Idol]) for (const k in part) { if (Object.hasOwn(Game.prototype, k)) throw new Error('имя занято дважды: ' + k); Game.prototype[k] = part[k]; }

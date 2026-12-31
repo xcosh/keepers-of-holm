@@ -12,7 +12,7 @@ The game contains work by other people, each part under its own license:
 - [Catmull-Rom filter weights](https://gist.github.com/TheRealMJP/c83b8c0f46b63f3a88a5986f4fa982b1), © 2019 MJP, MIT.
 - [ACES filmic tone mapping curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/), Krzysztof Narkowicz, CC0.
 
-The first seconds of an onslaught are mixed from recordings their authors dedicated to the public domain (CC0):
+The sounds that open an onslaught and the voices of the dead in it are mixed from recordings their authors dedicated to the public domain (CC0):
 
 - [scratch_short_dry](https://freesound.org/people/perspektywa_tn/sounds/844109/) by perspektywa_tn, Freesound;
 - [Marching in #2](https://bigsoundbank.com/marching-in-2-s3024.html), [Zombie #6](https://bigsoundbank.com/zombie-6-s2111.html) and [Grunts](https://bigsoundbank.com/grunts-s0486.html) by Joseph SARDIN, BigSoundBank.com.
@@ -23,25 +23,25 @@ Full license texts: `THIRD-PARTY-LICENSES.txt` and the end of `index.html`. The 
 
 ---
 
-# Печати Хольма: кто сделал игру и чья работа внутри
+# Хранители Хольма: кто сделал игру и чьи работы в ней есть
 
 © 2026 Xenia Cosh. Игра сделана с помощью ИИ-помощника Claude.
 
-Внутри игры есть чужая работа, у каждой части своя лицензия:
+В игре есть чужие работы, у каждой своя лицензия:
 
 - [three.js](https://threejs.org), © 2010–2024 three.js authors, MIT.
 - Шрифты [Alegreya и Alegreya SC](https://github.com/huertatipografica/Alegreya), © 2011 The Alegreya Project Authors, SIL OFL 1.1.
 - Шрифт [Ruslan Display](https://fonts.google.com/specimen/Ruslan+Display), © 2011 Oleg Snarsky, Denis Masharov, Vladimir Rabdu, with Reserved Font Name 'Ruslan', 'Ruslan Display', SIL OFL 1.1.
 - Шум [Hash without Sine](https://www.shadertoy.com/view/4djSRW), © 2014 David Hoskins, MIT.
 - Слияние форм, простые тела и границы ячеек по [статьям Иниго Килеса](https://iquilezles.org/articles/), © Inigo Quilez, MIT.
-- [Веса выборки Катмулла и Рома](https://gist.github.com/TheRealMJP/c83b8c0f46b63f3a88a5986f4fa982b1), © 2019 MJP, MIT.
+- [Веса фильтра Катмулла — Рома](https://gist.github.com/TheRealMJP/c83b8c0f46b63f3a88a5986f4fa982b1), © 2019 MJP, MIT.
 - [Кривая яркости ACES](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/), Krzysztof Narkowicz, CC0.
 
-Первые секунды натиска сведены из записей, которые авторы отдали в общественное достояние (CC0):
+Начало натиска и голоса мёртвых в нём сведены из записей, которые авторы передали в общественное достояние (CC0):
 
 - [scratch_short_dry](https://freesound.org/people/perspektywa_tn/sounds/844109/), perspektywa_tn, Freesound;
 - [Marching in #2](https://bigsoundbank.com/marching-in-2-s3024.html), [Zombie #6](https://bigsoundbank.com/zombie-6-s2111.html) и [Grunts](https://bigsoundbank.com/grunts-s0486.html), Joseph SARDIN, BigSoundBank.com.
 
 Остальные звуки, музыку, модели и текстуры игра создаёт сама. Собирает её [esbuild](https://esbuild.github.io), © 2020 Evan Wallace, MIT.
 
-Полные тексты лицензий лежат в файле `THIRD-PARTY-LICENSES.txt` и в конце `index.html`. Названные здесь авторы в создании игры не участвовали и её не одобряли.
+Полные тексты лицензий лежат в файле `THIRD-PARTY-LICENSES.txt` и в конце `index.html`. Названные здесь авторы в создании игры не участвовали и за неё не ручаются.

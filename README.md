@@ -4,22 +4,22 @@
 
 ### [▶ Play in your browser](https://xcosh.github.io/keepers-of-holm/)
 
-[По-русски](#печати-хольма)
+[По-русски](#хранители-хольма)
 
-A top-down action RPG that runs in your browser: a swordsman, a snowbound town called Holm, and catacombs that rearrange themselves every time.
+A top-down action RPG that runs in your browser: a swordsman, a snowbound town called Holm, and catacombs that are never the same twice.
 
 The dead are climbing to the surface. You go down into the catacombs, bring back the keepers’ crystals and seal the gate with them to hold off the onslaught. A seal takes six crystals: one from each of the three floors, and the great crystal of the Sanctum counts for three.
 
 - Three difficulty levels, sixty hero levels, and nine combat skills with three variants each.
-- Six kinds of catacombs and four layouts, with new light, water and monsters every time.
+- Six kinds of catacombs and four layouts, with different lighting, water and monsters every time.
 - Ten kinds of enemies and three bosses, each with tricks of its own.
-- The game is in English and Russian. You can switch on the title screen or in the settings.
+- The game is in English and Russian. You can change the language on the title screen or in the settings.
 
 | | |
 | --- | --- |
-| ![Holm at night](screen-town.jpg) | ![A fight in the catacombs](screen-crypt.jpg) |
+| ![Holm at night](screen-town.jpg) | ![Blades of light cut through the dead in the Ossuary](screen-crypt.jpg) |
 
-**You need** a computer with a mouse and a keyboard, and a recent Chrome, Edge or Firefox. There is nothing to install. Phones and tablets are not supported. If the picture stutters, lower its quality in the settings.
+**You need** a computer with a mouse and a keyboard, and a recent Chrome, Edge or Firefox. There is nothing to install. Phones and tablets are not supported. If the game stutters, lower the graphics quality in the settings.
 
 **Saves.** Your heroes are kept in the browser you play in. Clearing the site’s data deletes them.
 
@@ -40,7 +40,7 @@ The dead are climbing to the surface. You go down into the catacombs, bring back
 | Put another skill on a button | click the skill on the bottom bar |
 | Dash through enemies | Space |
 | Flask | Q |
-| Open, talk, pick up nearby | E |
+| Open, talk, pick up the nearest item | E |
 | Attack without moving | Shift and left mouse button |
 | Portal to town | R |
 | Bag, skill stars, map | I, T, Tab |
@@ -61,7 +61,7 @@ python3 tools/build.py    # build index.html
 python3 tools/perevod.py  # check that every line of the game has an English translation
 ```
 
-The code is in `src`: `core` holds the shared functions, `gfx` the graphics, `world` the catacombs and the town, `game` the rules, combat and enemies, and `ui` the windows. The Russian lines stand right in the code, inside `_t(…)`, and their English counterparts are collected in `src/en.js`. The comments are in Russian.
+The code is in `src`: `core` holds the shared functions, `gfx` the graphics, `world` the catacombs and the town, `game` the rules, combat and enemies, and `ui` the windows. The Russian strings are right in the code, inside `_t(…)`, and their English counterparts are collected in `src/en.js`. The comments are in Russian.
 
 ## Copyright
 
@@ -73,18 +73,18 @@ The game also contains work by other people: three.js, fonts, a few well-known f
 
 ---
 
-# Печати Хольма
+# Хранители Хольма
 
 ### [▶ Играть в браузере](https://xcosh.github.io/keepers-of-holm/?lang=ru)
 
-Ролевая игра с видом сверху: мечник, снежный город Хольм и катакомбы, которые каждый раз складываются заново.
+Ролевая игра с видом сверху: мечник, снежный город Хольм и катакомбы, которые каждый раз другие.
 
-Мёртвые поднимаются на поверхность. Герой спускается в катакомбы, собирает кристаллы хранителей и запечатывает ими врата, чтобы сдержать натиск. Для печати нужно шесть кристаллов: по одному с каждого из трёх ярусов, а великий из чертога стоит трёх.
+Мёртвые поднимаются на поверхность. Герой спускается в катакомбы, собирает кристаллы хранителей и запечатывает ими врата, чтобы сдержать натиск. Для печати нужно шесть кристаллов: по одному с каждого из трёх ярусов, а великий кристалл из чертога под ними считается за три.
 
 - Три сложности, шестьдесят уровней героя, девять боевых навыков, и у каждого три облика.
-- Шесть видов катакомб и четыре планировки, а свет, вода и монстры каждый раз новые.
+- Шесть видов катакомб и четыре планировки, а свет, вода и монстры всегда разные.
 - Десять видов врагов и три босса, у каждого свои приёмы.
-- Игра говорит по-английски и по-русски. Язык переключается на стартовой странице, вверху справа, и в настройках.
+- Играть можно на английском и на русском. Язык переключается на стартовой странице, вверху справа, и в настройках.
 
 **Что нужно.** Компьютер с мышью и клавиатурой и свежий Chrome, Edge или Firefox. Ставить ничего не надо. На телефоне и планшете играть не получится. Если картинка тормозит, понизьте её качество в настройках.
 
@@ -92,7 +92,7 @@ The game also contains work by other people: three.js, fonts, a few well-known f
 
 **Без сети.** Code → Download ZIP, распакуйте архив и откройте `index.html`. Вся игра лежит в этом одном файле. Герои у него свои, с сайта они не перейдут.
 
-**Отзыв.** На стартовой странице есть кнопка «Отзыв», она открывает анкету на сайте Google. Сама игра ничего не отправляет. В ней нет ни рекламы, ни счётчиков, ни входа.
+**Отзыв.** На стартовой странице есть кнопка «Отзыв», она открывает анкету на сайте Google. Сама игра ничего не отправляет. В ней нет ни рекламы, ни слежки, ни регистрации.
 
 **Подробности.** Все правила собраны в [RULES.ru.md](RULES.ru.md). Осторожно, там раскрыты и сюрпризы.
 
@@ -107,7 +107,7 @@ The game also contains work by other people: three.js, fonts, a few well-known f
 | Сменить навык на кнопке | щёлкнуть по нему на нижней панели |
 | Рывок сквозь врагов | пробел |
 | Фляга | Q |
-| Открыть, поговорить, поднять рядом | E |
+| Открыть, поговорить, поднять ближайшую вещь | E |
 | Бить, не сходя с места | Shift и левая кнопка |
 | Портал в город | R |
 | Сумка, звёзды навыков, карта | I, T, Tab |
@@ -115,7 +115,7 @@ The game also contains work by other people: three.js, fonts, a few well-known f
 | Повернуть камеру | зажать колесо и вести мышь; либо клавиши ← и → |
 | Приблизить, отдалить | крутить колесо |
 | Вернуть камеру на место | Home |
-| Закрыть окно | Esc; все окна, кроме карты и звёзд, закрывает и щелчок мимо |
+| Закрыть окно | Esc; все окна, кроме карты и звёзд, можно закрыть и щелчком мимо |
 | Меню | Esc |
 
 ## Сборка из исходников
@@ -128,12 +128,12 @@ python3 tools/build.py    # собрать index.html
 python3 tools/perevod.py  # проверить, что у каждой строки игры есть английский перевод
 ```
 
-Код лежит в `src`: `core` — общие функции, `gfx` — графика, `world` — катакомбы и город, `game` — правила, бой и враги, `ui` — окна. Русские строки стоят прямо в коде, внутри `_t(…)`, а их английские пары собраны в `src/en.js`.
+Код лежит в `src`: `core` — общие функции, `gfx` — графика, `world` — катакомбы и город, `game` — правила, бой и враги, `ui` — окна. Русские строки стоят прямо в коде, внутри `_t(…)`, а их английские переводы собраны в `src/en.js`.
 
 ## Права
 
-© 2026 Xenia Cosh. Все права защищены. Играть и скачать игру для себя можно свободно. Код открыт для чтения, а менять его, выкладывать копии и брать части в свои проекты можно только с разрешения. Игра даётся как есть, без гарантий.
+© 2026 Xenia Cosh. Все права защищены. Играть в игру и скачивать её для себя можно свободно. Код открыт для чтения, а менять его, выкладывать копии и брать части в свои проекты можно только с разрешения. Игра предоставляется как есть, без гарантий.
 
 Игра сделана с помощью ИИ-помощника Claude.
 
-Внутри есть и чужая работа: three.js, шрифты, несколько известных формул и четыре звукозаписи. Кто их сделал и по каким лицензиям, написано в [CREDITS.md](CREDITS.md), а полные тексты лицензий лежат в [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
+В игре есть и чужие работы: three.js, шрифты, несколько известных формул и четыре звукозаписи. Чьи они и под какими лицензиями, написано в [CREDITS.md](CREDITS.md), а полные тексты лицензий лежат в [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).

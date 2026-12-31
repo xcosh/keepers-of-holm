@@ -18,6 +18,8 @@ export function sculptLater(key, make, cb, first = false, soon = false) {
   if (i >= 0) { const j = jobs[i]; j.cb.push(cb); if (j.pre) cb(j.pre); if (first && i) { jobs.splice(i, 1); jobs.unshift(j); } return; }
   const d = make(), j = { key, d, cb: [cb], pre: null }; j.gen = d.sculpt.steps({ voxel: d.voxel, ...d.opt, show: soon ? geo => { j.pre = { geo, joints: d.joints, names: d.sculpt.names }; for (const f of j.cb) f(j.pre); } : null }); if (first) jobs.unshift(j); else jobs.push(j);
 }
+/** Ещё в очереди: вылепится понемногу. */
+export const isQueued = key => jobs.some(j => j.key === key);
 export function runJobs(ms = 4) {
   const t0 = performance.now(); while (jobs.length && performance.now() - t0 < ms) { const j = jobs[0], r = j.gen.next(); if (!r.done) continue; jobs.shift(); done(j, r.value); } return jobs.length;
 }
