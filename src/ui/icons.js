@@ -1,0 +1,47 @@
+// Значки: рисованные SVG в одном стиле, цвет задаёт ветвь.
+const G3 = (p, n = 3) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${i * 360 / n} 24 24)">${p}</g>`).join('');
+const SHIELD = 'M24 5l15 5v13c0 10-7 16-15 20C16 39 9 33 9 23V10z', L = 'class="l"', D = 'class="d"', T = 'class="t"';
+const I = {
+  // навыки
+  cleave: `<path d="M5 34C8 15 25 4 44 9 30 12 19 21 16 39 12 38 7 37 5 34z"/><path ${L} d="M22 41c2-11 9-20 21-23"/><path ${T} d="M30 41c2-6 6-11 12-13"/>`,
+  lunge: `<path d="M43 5l-4 13-19 18-8-8L30 9z"/><path ${D} d="M40 8L18 32"/><path ${L} d="M9 25l14 14M14 34l-8 8"/><path ${T} d="M4 14h15M3 20h8"/>`,
+  whirl: G3('<path d="M24 5c10 0 17 6 19 15-6-6-12-7-19-5z"/>') + '<circle cx="24" cy="24" r="3.4"/>',
+  parry: `<path ${L} d="${SHIELD}"/><path d="M24 12l3 8.5 8.5 3-8.5 3-3 8.5-3-8.5-8.5-3 8.5-3z"/>`,
+  leap: `<path d="M19 3h10v14h7L24 31 12 17h7z"/><path ${L} d="M4 38l10-4 5 6 6-5 6 6 13-5"/><path ${T} d="M9 27l-4-5M39 27l4-5"/>`,
+  cry: `<path d="M5 13c10-2 15 4 19 10s8 9 18 7l-3 10C26 43 18 36 13 28 10 22 8 19 5 19z"/><path ${L} d="M31 9l2-6M37 13l5-4M40 20l6-1"/>`,
+  wave: `<path d="M24 2l5.500 9v18h-11V11z"/><path ${L} d="M15 32.500h18M24 33v10"/><path ${D} d="M24 8v20"/><path ${T} d="M16 9L4 30M32 9l12 21M14.500 21L8 33M33.500 21L40 33"/>`,
+  sigil: `<circle ${L} cx="24" cy="24" r="18"/><path ${L} d="M24 8l13.500 24H10.500z"/><circle cx="24" cy="24.500" r="4.200"/><path ${T} d="M24 2v4M46 24h-4M24 46v-4M2 24h4"/>`,
+  pillar: `<path d="M19 2h10l4 33H15z"/><ellipse ${L} cx="24" cy="37" rx="18" ry="6"/><path ${T} d="M9 24l-3-6M39 24l3-6M12 13l-2-5M36 13l2-5"/>`,
+  dash: `<circle cx="33.500" cy="8.500" r="4.700"/><path d="M20 13.500l9.500 1.200c2 .3 3 1.300 3.700 3l2 4.600 6.300 2.200c2.600 1 1.600 4.900-1.200 4.200l-7.700-2.200c-1-.3-1.600-.9-2-1.800l-.9-2-3.700 6.600 6.500 5c1 .8 1.300 1.700 1.100 2.900l-1.500 7.500c-.6 3-5.100 2.300-4.700-.8l.9-5.900-8.400-5.600-3.900 6.200c-.6.9-1.400 1.300-2.500 1.300H5.800c-3.100 0-3.100-4.700 0-4.700h6l7.600-14.700-3.200-.3-3.400 5.400c-1.600 2.400-5.300.3-3.900-2.300l4.300-7.700c.9-1.600 2.400-2.400 6.800-2.100z"/><path ${T} d="M2 13h7M1 21h5M3 29h6"/>`,
+  flask: `<path ${L} d="M18 5h12M20 6v11C13 20 9 25 9 31c0 8 6 12 15 12s15-4 15-12c0-6-4-11-11-14V6"/><path d="M12 29h24c1 8-4 11-12 11S11 37 12 29z"/>`,
+  // пассивные звёзды
+  core: '<path d="M24 3l13 15-13 27-13-27z"/><path class="d" d="M11 18h26M24 3l-5 15 5 27 5-27z"/>', eye: `<path ${L} d="M3 24c9-13 33-13 42 0-9 13-33 13-42 0z"/><circle cx="24" cy="24" r="7"/>`, hand: `<path d="M6 11l13 13L6 37l7 3 16-16L13 8zM22 11l13 13-13 13 7 3 16-16L29 8z"/>`,
+  bleed: '<path d="M24 4c8 12 14 19 14 27a14 14 0 0 1-28 0C10 23 16 16 24 4z"/><path class="d" d="M17 31c0 4 3 7 7 7"/>', thirst: '<path d="M26 3c1 10 13 14 13 27a15 15 0 0 1-30 1c0-8 6-10 7-18 5 3 6 7 6 11 4-5 6-12 4-21z"/>', exec: '<path fill-rule="evenodd" d="M24 5C13 5 7 12 7 21c0 6 3 9 6 11v8h22v-8c3-2 6-5 6-11 0-9-6-16-17-16zm-7 13a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm14 0a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm-7 9l3 5h-6z"/>',
+  sunder: `<path d="${SHIELD}"/><path ${D} d="M29 6l-9 12 8 6-7 9 4 11"/>`, dance: `<path ${L} d="M8 7l27 27M40 7L13 34M31 38l8-8M9 30l8 8"/><path ${T} d="M6 20A19 19 0 0 0 42 20"/>`, bone: '<path d="M13 8a5.500 5.500 0 0 0-5 8 5.500 5.500 0 0 0 6 6l12 12a5.500 5.500 0 0 0 6 6 5.500 5.500 0 0 0 8-5 5.500 5.500 0 0 0-6-7L22 16a5.500 5.500 0 0 0-9-8z"/>',
+  temper: '<path d="M11 7l8 4h10l8-4 7 11-7 4v20H11V22l-7-4z"/><path class="d" d="M24 13v28M13 27h22"/>', breath: `<path ${L} d="M4 18h24a6 6 0 1 0-6-7M4 26h33a6 6 0 1 1-6 7M4 34h13a5 5 0 1 1-5 6"/>`, tread: '<path d="M10 21v-7h6v-4h7v2h7v3h7v16c0 7-6 12-14 12S10 38 10 31z"/><path class="d" d="M17 13v10M24 13v10M31 16v8"/>',
+  wrath: `<path ${L} d="M40 8v15a9 9 0 0 1-9 9H10M19 22L9 32l10 10"/>`, steady: '<path d="M2 41L17 12l8 13 6-8 15 24z"/><path class="d" d="M17 12l4 13-5-3-4 4"/>', fort: '<path d="M9 43V20H5V7h7v5h6V7h12v5h6V7h7v13h-4v23H29V32a5 5 0 0 0-10 0v11z"/>', inner: `<circle cx="24" cy="24" r="9"/><path ${L} d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5"/>`,
+  soup: `<path d="M4 24h40c0 10-6 17-13 19H17C10 41 4 34 4 24z"/><path ${L} d="M17 18c-4-4 4-6 0-11M25 18c-4-4 4-6 0-11M33 18c-4-4 4-6 0-11"/><path ${D} d="M9 30h30"/>`,
+  cold: `<path ${L} d="M24 4v40M6.700 14l34.600 20M41.300 14L6.700 34"/><path ${T} d="M18 7l6 6 6-6M18 41l6-6 6 6M6 21l8-2-2-8M42 27l-8 2 2 8M42 21l-8-2 2-8M6 27l8 2-2 8"/>`,
+  warm: '<path d="M24 43C8 31 3 23 6 14c3-9 14-9 18 1C28 5 39 5 42 14c3 9-2 17-18 29z"/>', faith: `<path d="M25 3c1 8 10 11 10 21a11 11 0 0 1-22 1c0-6 4-8 5-14 4 3 5 5 5 8 3-4 3-9 2-16z"/><path ${L} d="M5 33c5 9 33 9 38 0"/>`, insight: `<path ${L} d="M24 4l21 37H3z"/><path d="M12 30c6-7 18-7 24 0-6 7-18 7-24 0z"/><circle ${D} cx="24" cy="30" r="2.600"/>`,
+  redeem: '<path d="M10 6h28c0 13-5 19-11 21v9l8 7H13l8-7v-9C15 25 10 19 10 6z"/><path class="d" d="M12 14h24"/>', aegis: `<circle ${L} cx="24" cy="24" r="19"/><path d="M24 10l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>`, daybreak: `<path d="M10 32a14 14 0 0 1 28 0z"/><path ${L} d="M3 38h42M24 5v7M7 12l5 5M41 12l-5 5M2 25h6M46 25h-6"/>`,
+  edge: `<path d="M24 2l5 9v21H19V11z"/><path ${L} d="M13 34h22M24 34v11"/><path ${T} d="M12 27c-5-6 0-10-1-16M36 27c5-6 0-10 1-16"/>`, counter: `<path ${L} d="M8 27A17 17 0 0 1 38 14M40 21A17 17 0 0 1 10 34"/><path d="M40 5v12H28zM8 43V31h12z"/>`, vow: `<path d="${SHIELD}"/><path ${D} d="M24 12l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z"/>`,
+  // разное
+  bag: '<rect x="8" y="3.500" width="32" height="8.500" rx="4.200"/><path class="d" d="M15 3.500v8.500M33 3.500v8.500"/><path d="M12 14.500h24c3 0 5 2 5 5V38c0 3.500-2.200 6-6 6H13c-3.800 0-6-2.500-6-6V19.500c0-3 2-5 5-5z"/><path class="d" d="M7 21c3 8 9 10.500 17 10.500S38 29 41 21"/><path class="d" d="M20.500 28v9h7v-9"/>', dice: '<path d="M24 3l18 9.500v22L24 45 6 34.500v-22z"/><path class="d" d="M6 12.500l18 9.500 18-9.500M24 22v23"/><path class="d" style="stroke-width:4.400;stroke-linecap:round" d="M24 12.500h.01M12 23.500h.01M18 34.500h.01M36 23.500h.01M33 29.500h.01M30 35.500h.01"/>', stars: '<path d="M24 3l5 15 16 1-13 9 5 16-13-9-13 9 5-16L3 19l16-1z"/>', map: `<path ${L} d="M5 11l12-5 14 5 12-5v31l-12 5-14-5-12 5zM17 6v31M31 11v31"/>`, menu: `<path ${L} d="M8 13h32M8 24h32M8 35h32"/>`, gold: '<circle cx="24" cy="24" r="17"/><path class="d" d="M24 13l5 11-5 11-5-11z"/>',
+  crystal: '<path d="M24 3l11 13-11 29-11-29z"/><path class="d" d="M13 16h22M24 3l-4 13 4 29 4-29z"/>', skull: '', lock: `<path d="M10 21h28v21H10z"/><path ${L} d="M16 21v-6a8 8 0 0 1 16 0v6"/>`, portal: `<ellipse ${L} cx="24" cy="24" rx="13" ry="20"/><ellipse cx="24" cy="24" rx="6" ry="12"/>`, up: '<path d="M24 8l15 17H29v15H19V25H9z"/>', gate: '<path fill-rule="evenodd" d="M6 44V20C6 10 14 4 24 4s18 6 18 16v24H34V21c0-6-4-10-10-10s-10 4-10 10v23z"/>', sword: '', shieldi: `<path d="${SHIELD}"/>`,
+  // пустые места куклы
+  s_weapon: '<path d="M40 5l-3 11-18 18-6-6L31 10z"/><path class="l" d="M10 26l13 13M14 34l-7 7"/>', s_helm: '<path fill-rule="evenodd" d="M24 5C13 5 9 13 9 22v19l10 3V30l-6-4v-4h22v4l-6 4v14l10-3V22C39 13 35 5 24 5z"/>', s_chest: '<path d="M11 7l8 4h10l8-4 7 11-7 4v20H11V22l-7-4z"/>', s_gloves: '<path d="M13 6h15v18l8-5 4 5-9 14v5H13z"/>', s_boots: '<path d="M14 5h12v20l13 7c4 2 5 5 5 9H14z"/>', s_amulet: `<path ${L} d="M10 5c0 16 8 22 14 24 6-2 14-8 14-24"/><path d="M24 26l7 8-7 10-7-10z"/>`, s_ring: `<circle ${L} cx="24" cy="29" r="13"/><path d="M24 4l7 7-7 7-7-7z"/>`,
+};
+I.skull = I.exec; I.sword = I.s_weapon;
+const TONE = { gold: ['#fff2cf', '#d59a42'], steel: ['#ffe3d2', '#ff6238'], ward: ['#e8f3ff', '#5a98ff'], dawn: ['#fffadf', '#ffb42e'], grey: ['#d6d0e2', '#8a83a4'], cyan: ['#e6fcff', '#45c8ee'], red: ['#ffd9cf', '#f0432c'], green: ['#eaffd9', '#6cc845'], dark: ['#4a4464', '#332e4a'],
+  cleave: ['#ffd8d2', '#ea2f33'], lunge: ['#e2f3ff', '#2f9cf5'], whirl: ['#e0fff2', '#22c48c'], parry: ['#fffdf2', '#dcc48c'], leap: ['#fff0d2', '#ec8a1c'], cry: ['#ffe4cc', '#ff5a1c'], wave: ['#fffbdc', '#f2b81e'], sigil: ['#f6e4ff', '#b25cf0'], pillar: ['#ffffff', '#ffe48a'] };
+/** Краска значка: у навыков своя, у остальных звёзд — цвет ветви. */
+export const toneOf = (id, b) => (TONE[id] ? id : b);
+/** Общие градиенты: вставляются в страницу один раз. */
+export const defs = () => `<svg width="0" height="0" style="position:absolute"><defs>${Object.entries(TONE).map(([k, [a, b]]) => `<linearGradient id="t-${k}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}</defs></svg>`;
+export const icon = (n, tone = 'gold', cls = '') => `<svg class="ic ${cls}" viewBox="0 0 48 48" style="--t:url(#t-${tone})">${I[n] || I.core}</svg>`;
+/** Стрелки у вещи: две зелёные вверх — лучше надетой, вверх и вниз — одно растёт, другое падает. */
+/** Две стрелки на вещи. Если они разные, крупнее та, что перевешивает. */
+export const arrows = v => { const u = s => icon('up', 'green', s), d = s => icon('up', 'red', 'dn' + s); return v === 2 ? u('') + u('') : v === -2 ? d('') + d('') : v ? u(v < 0 ? 'sm' : '') + d(v === 1 ? ' sm' : '') : ''; };
+/** То же, но вложенным кусочком для большой карты звёзд. */
+export const glyph = (n, tone, x, y, s) => `<svg class="ic" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" viewBox="0 0 48 48" style="--t:url(#t-${tone})">${I[n] || I.core}</svg>`;
+export const hasIcon = n => !!I[n];
